@@ -1,0 +1,10 @@
+/* Маскирование App Secret без type=password (значение должно подставляться из сущности). */
+#module-telfin-pbx-form input.masked-secret:not(:focus) {
+    -webkit-text-security: disc;
+}
+#module-telfin-pbx-form .ui.small.message {
+    margin-top: .5em;
+}
+#module-telfin-pbx-form .field > .ui.label {
+    margin-top: .25em;
+}
