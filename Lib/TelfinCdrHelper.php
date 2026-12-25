@@ -353,7 +353,10 @@ class TelfinCdrHelper
             $srcName = '';
             $dst = $employee;
             $dstName = $employeeName;
-            $did = self::normalizePhone((string)($call['did_number'] ?? ''));
+            // DID — номер линии, на которую пришёл внешний вызов. Если звонит сотрудник
+            // (внутренний вызов, обратный звонок и т.п.), линии нет — поле оставляем пустым.
+            $did = self::isInternal((string)($call['from_username'] ?? ''))
+                ? '' : self::normalizePhone((string)($call['did_number'] ?? ''));
         }
 
         $uniqueId = self::UNIQUEID_PREFIX . $callUuid;

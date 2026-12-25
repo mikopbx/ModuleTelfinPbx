@@ -91,6 +91,13 @@ check('ivr only: src = caller', '79000001002', $row['src_num']);
 check('ivr only: dst = last transfer target (queue)', '300', $row['dst_num']);
 check('ivr only: did', '79000001001', $row['did']);
 
+// Звонит сотрудник (from_username — добавочный), flow=in: DID не заполняется.
+$internalIn = $fx['in_ivr_only'];
+$internalIn['from_username'] = '05262*576@sipproxy.telphin.ru';
+$row = H::buildCdrRow($internalIn, 0, $names, $msk);
+check('employee caller: src = short ext', '576', $row['src_num']);
+check('employee caller: did empty', '', $row['did']);
+
 // --- Входящий через IVR → очередь, ответил агент 528 -----------------------------------------
 $row = H::buildCdrRow($fx['in_queue_bridged'], 0, $names, $msk);
 check('queue: ANSWERED', 'ANSWERED', $row['disposition']);

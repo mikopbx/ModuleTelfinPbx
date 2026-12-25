@@ -72,7 +72,7 @@ ModuleMegafonPbx с путём `/pbxcore/telfin-pbx/cdr` и собственны
 - **Маппинг**: `flow=out` → src = добавочный, dst = внешний, `did` пустой (иначе в истории MikoPBX номер линии
   виден в колонке «Кому»);
   `flow=in` → src = внешний, dst = ответивший (`bridged_username`) либо цель последнего перевода
-  (очередь), иначе добавочный-владелец (IVR); `did` = `did_number`. ANSWERED только при
+  (очередь), иначе добавочный-владелец (IVR); `did` = `did_number`, но пустой, если звонящий — сотрудник (`from_username` с `*`). ANSWERED только при
   `result=bridged` (или `answered` не на IVR/очереди). `answer` = `bridged_time_gmt`,
   `billsec` = `bridged_duration`, `duration` = hangup − init. Запись — нога ответившего добавочного,
   иначе самая крупная (в CDR одна запись на звонок).
